@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Anti-scraping protection on question cards */
+.protected-question {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Force clean Tamil Unicode typography */
+.font-tamil-strict {
+  font-family: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', sans-serif !important;
+  line-height: 1.85;
+  letter-spacing: 0.005em;
+}
+
+/* KaTeX refinement inside question text */
+.katex-display {
+  margin: 0.85em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.katex {
+  font-size: 1.03em;
+}
+
+/* Subtle diagonal watermark overlay for worksheet preview & print */
+.worksheet-watermark-layer {
+  position: relative;
+  overflow: hidden;
+}
+
+.worksheet-watermark-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+  opacity: 0.07;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 220px;
+  transform: rotate(-28deg) scale(1.35);
+  transform-origin: center;
+  align-items: center;
+  justify-items: center;
+}
+
+.worksheet-watermark-stamp {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: #1e3a8a;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1.3;
+  user-select: none;
+}
+
+/* Print-fixed watermark so EVERY printed A4 page carries the user email + SifuPaper */
+.print-only-watermark {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm 14mm 17mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .worksheet-print-root {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    background: transparent !important;
+  }
+
+  .worksheet-watermark-overlay {
+    display: none !important;
+  }
+
+  .print-only-watermark {
+    display: grid !important;
+    position: fixed;
+    inset: -120px;
+    pointer-events: none;
+    z-index: 9999;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 240px;
+    transform: rotate(-30deg);
+    align-items: center;
+    justify-items: center;
+    opacity: 0.085;
+  }
+
+  .print-question-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .answer-scheme-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+}
+
+/* Subtle scrollbar for drawers and code areas */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
