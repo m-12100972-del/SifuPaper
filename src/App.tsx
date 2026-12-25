@@ -293,8 +293,8 @@ export default function App() {
   };
 
   const handleMoveDown = (index: number) => {
-    if (index >= prev.length - 1) return;
     setSelectedIds((prev) => {
+      if (index >= prev.length - 1) return prev;
       const next = [...prev];
       [next[index], next[index + 1]] = [next[index + 1], next[index]];
       return next;
@@ -381,9 +381,12 @@ export default function App() {
         ? 'SifuPaper Pro Monthly (RM10)'
         : 'SifuPaper Pro SPM 2026 Pass (RM49)';
     const msg = encodeURIComponent(
-      `Hi SifuPaper Admin! Saya telah membuat bayaran untuk ${planLabel}.\nEmail akaun: ${user?.email || '(Sila isi email anda)'}`
+      'Hi SifuPaper Admin! Saya telah membuat bayaran untuk ' +
+        planLabel +
+        '. Email akaun: ' +
+        (user?.email || '(Sila isi email anda)')
     );
-    return `https://wa.me{ADMIN_WHATSAPP}?text=${msg}`;
+    return 'https://wa.me' + ADMIN_WHATSAPP + '?text=' + msg;
   }, [selectedPlan, user?.email]);
 
   return (
@@ -470,7 +473,7 @@ export default function App() {
                 </div>
                 <div className="rounded-2xl bg-white/10 p-3 text-center backdrop-blur-sm">
                   <div className="font-display text-xl font-extrabold sm:text-2xl">
-                    {user ? allQuestions.length : '1000+'}
+                    {user ? allQuestions.length : '1,000+'}
                   </div>
                   <div className="text-[10px] font-semibold uppercase tracking-wide text-brand-100">
                     {user ? 'Loaded' : 'Questions'}
@@ -664,8 +667,8 @@ export default function App() {
           setUser(profile);
           showToast(
             language === 'bm'
-              ? `Selamat datang, ${profile.email}`
-              : `Welcome, ${profile.email}`,
+              ? 'Selamat datang, ' + profile.email
+              : 'Welcome, ' + profile.email,
             'success'
           );
         }}
