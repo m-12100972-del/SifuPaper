@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';import { Analytics } from '@vercel/analytics/react';
+
 import {
   AlertTriangle,
   ArrowUp,
@@ -835,6 +836,8 @@ export default function App() {
           </div>
         </div>
       )}
+      import { Analytics } from '@vercel/analytics/react';
+
     </div>
   );
 }
